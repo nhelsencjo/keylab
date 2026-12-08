@@ -69,7 +69,7 @@ function buildPlaceholder() {
   return group;
 }
 
-// 6. For a real model – GLTFLoader reads .glb files.
+// 6. For a real model
 let model;
 function useModel(obj, isGltf) {
   model = obj;
@@ -90,6 +90,13 @@ function useModel(obj, isGltf) {
       console.log("mesh:", m.name, "| material:", m.material.name);
     });
     window.modelSlots = found;
+    if (found.size === 0) {
+      // Model has unnamed materials: recolor everything with the chosen swatch
+      obj.traverse(m => { if (m.isMesh) m.material = m.material.clone(); });
+      const all = [];
+      obj.traverse(m => { if (m.isMesh) all.push(m.material); });
+      mats.case = mats.keys = mats.accent = { color: { set: hex => all.forEach(x => x.color.set(hex)) } };
+    }
   }
   scene.add(obj);
   statusEl.remove();
