@@ -74,7 +74,7 @@ let model;
 function useModel(obj, isGltf) {
   model = obj;
   if (isGltf) {
-    // Re-center and rescale so any model fits our camera.
+    // this is to re-center and rescale so any model fits our camera.
     const box = new THREE.Box3().setFromObject(obj);
     const size = box.getSize(new THREE.Vector3());
     obj.scale.multiplyScalar(15 / Math.max(size.x, size.z));
@@ -141,7 +141,7 @@ document.getElementById("reset").onclick = () => {
 // Stop auto-rotate while the user is dragging.
 renderer.domElement.addEventListener("pointerdown", () => { controls.autoRotate = false; spinBtn.textContent = "Resume rotation"; });
 
-// 8. RESIZE + RENDER LOOP
+// 8. Resizing and looping
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h);
