@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-// Put your downloaded model at models/keyboard.glb. If it's missing, a placeholder is used.
+//keyboard.glb. the product
 const MODEL_URL = "models/keyboard.glb";
 
 const container = document.getElementById("viewer");
