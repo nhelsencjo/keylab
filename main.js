@@ -18,14 +18,14 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 container.appendChild(renderer.domElement);
 
-// 2. LIGHTING  RoomEnvironment is a built-in fake "studio" that gives metals and plastics nice reflections.
+// 2.  RoomEnvironment is a built-in fake "studio" that gives metals and plastics reflections.
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 const sun = new THREE.DirectionalLight(0xffffff, 1.2);
 sun.position.set(4, 8, 5);
 scene.add(sun);
 
-// 3. CONTROLS – OrbitControls gives drag-to-rotate and scroll-to-zoom for free.
+// 3. CONTROLS – this OrbitControls gives drag-to-rotate and scroll-to-zoom for free.
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;      // smooth, inertial movement
 controls.enablePan = false;
